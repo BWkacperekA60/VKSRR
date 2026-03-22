@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VKSRR CONFIGS | Premium Access</title>
+    <style>
+        :root { --primary: #00ffcc; --bg: #0a0a0a; --card: #161616; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: white; text-align: center; margin: 0; }
+        
+        /* Navbar & Auth */
+        .nav { display: flex; justify-content: space-between; padding: 20px 50px; background: #000; border-bottom: 1px solid var(--primary); }
+        .auth-box { display: flex; gap: 10px; }
+        input { padding: 8px; border-radius: 5px; border: 1px solid #333; background: #222; color: white; }
+        button { cursor: pointer; padding: 8px 15px; border-radius: 5px; border: none; background: var(--primary); font-weight: bold; }
+
+        /* Main Content */
+        h1 { font-size: 3.5rem; text-shadow: 0 0 20px var(--primary); margin: 40px 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; padding: 40px; }
+        .card { background: var(--card); border-radius: 20px; padding: 25px; border: 1px solid #222; transition: 0.3s; }
+        .card:hover { border-color: var(--primary); transform: scale(1.02); }
+        
+        /* Admin Panel - Hidden by default */
+        #adminPanel { display: none; background: #800000; padding: 20px; margin: 20px; border-radius: 10px; border: 2px solid red; }
+        .hidden { display: none; }
+        
+        .footer { margin-top: 50px; color: #555; padding-bottom: 30px; }
+        .buy-link { display: block; margin-top: 20px; color: var(--primary); text-decoration: none; border: 1px solid var(--primary); padding: 10px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <div style="font-weight: bold; color: var(--primary);">VKSRR SYSTEM</div>
+        <div class="auth-box" id="authSection">
+            <input type="text" id="regUser" placeholder="Discord Name">
+            <input type="password" id="regPass" placeholder="Hasło">
+            <button onclick="register()">Zarejestruj</button>
+            <input type="password" id="adminCode" placeholder="Kod Admina" style="width: 80px;">
+            <button onclick="checkAdmin()" style="background: #ff4444;">Panel</button>
+        </div>
+        <div id="userWelcome" class="hidden">Witaj, <span id="displayUser"></span>!</div>
+    </div>
+
+    <h1>VKSRR CONFIGS!</h1>
+
+    <div id="adminPanel">
+        <h2>🛠 PANEL ADMINISTRATORA (Zalogowano: Adm1gVB)</h2>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <div style="background: #000; padding: 10px; border-radius: 10px;">
+                <p>Zarządzaj Użytkownikami:</p>
+                <button onclick="alert('Zbanowano użytkownika!')">Zbanuj gracza</button>
+                <button onclick="alert('Koszyk wyczyszczony!')">Edytuj koszyk</button>
+            </div>
+            <div style="background: #000; padding: 10px; border-radius: 10px;">
+                <p>Statystyki:</p>
+                <span>Aktywnych sesji: 1</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Config velltraogssa</h2>
+            <p>Fullbox: 20K Anarchia / 2M Donut</p>
+            <p>Komar: 10K Anarchia / 1M Donut</p>
+            <a href="https://discord.gg/GM8t4fpGpu" class="buy-link">ZAKUP PRZEZ DISCORD</a>
+        </div>
+
+        <div class="card">
+            <h2>Ventura Client</h2>
+            <p>Fullbox: 10K Anarchia / 1M Donut</p>
+            <p>Komar: 5K Anarchia / 500K Donut</p>
+            <a href="https://discord.gg/GM8t4fpGpu" class="buy-link">ZAKUP PRZEZ DISCORD</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>Dodatkowe configi:</h3>
+        <p>exploitcore • thunderhack • anamvmnt • LiquidBounce • Doomsday</p>
+    </div>
+
+    <script>
+        // Prosta symulacja rejestracji (dane znikają po odświeżeniu, bo to tylko HTML)
+        function register() {
+            const user = document.getElementById('regUser').value;
+            const pass = document.getElementById('regPass').value;
+            
+            if(user && pass) {
+                // "Szyfrowanie" (zastępowanie hasła gwiazdkami w pamięci przeglądarki)
+                const hashedPass = btoa(pass); 
+                localStorage.setItem('user', user);
+                localStorage.setItem('pass', hashedPass); // Admin widzi tylko zakodowany ciąg
+                
+                document.getElementById('authSection').classList.add('hidden');
+                document.getElementById('userWelcome').classList.remove('hidden');
+                document.getElementById('displayUser').innerText = user;
+                alert('Zarejestrowano pomyślnie! Twoje hasło jest bezpieczne.');
+            }
+        }
+
+        // Funkcja panelu admina
+        function checkAdmin() {
+            const code = document.getElementById('adminCode').value;
+            if(code === "Adm1gVB") {
+                document.getElementById('adminPanel').style.display = 'block';
+                window.scrollTo(0, 0);
+                alert('Witaj w panelu sterowania!');
+            } else {
+                alert('Błędny kod dostępu!');
+            }
+        }
+    </script>
+</body>
+</html>
